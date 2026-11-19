@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cms.allmoroccotours",
+        hostname: "cms.allmoroccotours.com",
         pathname: "/wp-content/uploads/**",
       },
     ],
@@ -40,8 +40,7 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

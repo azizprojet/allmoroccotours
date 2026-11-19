@@ -4,13 +4,12 @@ import "./globals.css";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider } from "next-intl";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import { AlternateSlugsProvider } from "@/contexts/AlternateSlugsContext";
 import { Toaster } from "sonner";
 
-export const instant = false;
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -26,20 +25,13 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LocaleLayout({children,params,}: {children: React.ReactNode; params: Promise<{ locale: string }>;}) {
+
+
   const { locale } = await params;
 
-  if (!hasLocale(routing.locales, locale)) {
+  if (!routing.locales.includes(locale as "en" | "es")) {
     notFound();
   }
 

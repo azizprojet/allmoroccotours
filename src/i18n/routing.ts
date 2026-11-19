@@ -5,6 +5,7 @@ export const routing = defineRouting({
   locales: ["en", "es"],
   defaultLocale: "en",
   localePrefix: "as-needed",
+  localeDetection: false,
 
   pathnames: {
     "/": "/",
@@ -76,6 +77,7 @@ export const routing = defineRouting({
     },
   },
 });
+
 
 export type Locale = (typeof routing.locales)[number];
 export type Pathnames = keyof typeof routing.pathnames;
